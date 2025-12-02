@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videochamada WebRTC</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-video"></i> Videochamada WebRTC</h1>
+            <p class="subtitle">Conecte-se em tempo real com áudio e vídeo P2P</p>
+        </header>
+
+        <div class="setup-panel" id="setupPanel">
+            <div class="card">
+                <h2><i class="fas fa-door-open"></i> Entrar na Sala</h2>
+                <div class="input-group">
+                    <label for="roomId">ID da Sala:</label>
+                    <input type="text" id="roomId" placeholder="Digite ou gere um ID">
+                    <button id="generateRoomId" class="btn-secondary">
+                        <i class="fas fa-random"></i> Gerar
+                    </button>
+                </div>
+                <div class="input-group">
+                    <label for="username">Seu Nome:</label>
+                    <input type="text" id="username" placeholder="Seu nome">
+                </div>
+                <button id="joinRoom" class="btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Entrar na Sala
+                </button>
+                <div class="info">
+                    <p><i class="fas fa-info-circle"></i> Compartilhe o ID da sala com quem você deseja conversar</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="videochat-panel" id="videochatPanel" style="display: none;">
+            <div class="room-info">
+                <h2>Sala: <span id="currentRoomId">---</span></h2>
+                <p>Usuários na sala: <span id="userCount">1</span></p>
+            </div>
+
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <div class="video-box local-video">
+                        <h3><i class="fas fa-user"></i> <span id="localUsername">Você</span></h3>
+                        <video id="localVideo" autoplay muted playsinline></video>
+                        <div class="video-status">
+                            <span class="status-indicator active" id="localVideoStatus">
+                                <i class="fas fa-video"></i> Vídeo Ativo
+                            </span>
+                            <span class="status-indicator active" id="localAudioStatus">
+                                <i class="fas fa-microphone"></i> Áudio Ativo
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="video-box remote-video">
+                        <h3><i class="fas fa-user-friends"></i> <span id="remoteUsername">Remoto</span></h3>
+                        <video id="remoteVideo" autoplay playsinline></video>
+                        <div class="video-status">
+                            <span class="status-indicator" id="remoteVideoStatus">
+                                <i class="fas fa-video"></i> Vídeo
+                            </span>
+                            <span class="status-indicator" id="remoteAudioStatus">
+                                <i class="fas fa-microphone"></i> Áudio
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="toggleVideo" class="btn-control btn-video active">
+                        <i class="fas fa-video"></i> Vídeo
+                    </button>
+                    <button id="toggleAudio" class="btn-control btn-audio active">
+                        <i class="fas fa-microphone"></i> Áudio
+                    </button>
+                    <button id="switchCamera" class="btn-control">
+                        <i class="fas fa-camera-rotate"></i> Câmera
+                    </button>
+                    <button id="leaveRoom" class="btn-control btn-leave">
+                        <i class="fas fa-phone-slash"></i> Sair
+                    </button>
+                </div>
+
+                <div class="participants">
+                    <h3><i class="fas fa-users"></i> Participantes na Sala</h3>
+                    <ul id="participantsList">
+                        <!-- Lista de participantes será adicionada aqui -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Videochamada WebRTC P2P | Conexão direta entre navegadores</p>
+        </footer>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
